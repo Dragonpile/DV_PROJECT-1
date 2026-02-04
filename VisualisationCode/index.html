@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Prompts Visualization</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3-cloud/1.2.5/d3.layout.cloud.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #f8f9fa;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .viz-section {
+      margin-bottom: 48px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0001;
+      padding: 24px;
+    }
+
+    .viz-title {
+      font-size: 1.3em;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .chart {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 350px;
+    }
+
+    .legend {
+      margin-top: 12px;
+    }
+
+    .tooltip {
+      position: absolute;
+      background: #222;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 4px;
+      pointer-events: none;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Travel Prompts Visualization Dashboard</h1>
+  <div class="container">
+    <div class="viz-section" id="category-bar">
+      <div class="viz-title">1. Distribution of Travel Prompts by Category</div>
+      <div class="chart" id="categoryBarChart"></div>
+    </div>
+    <div class="viz-section" id="dest-bar">
+      <div class="viz-title">2. Top 15 Travel Destinations Mentioned</div>
+      <div class="chart" id="destBarChart"></div>
+      <div class="legend" id="destBarLegend"></div>
+    </div>
+    <div class="viz-section" id="activity-pie">
+      <div class="viz-title">3. Types of Travel Activities in Prompts</div>
+      <div class="chart" id="activityPieChart"></div>
+      <div class="legend" id="activityPieLegend"></div>
+    </div>
+  </div>
+  <div class="tooltip" id="tooltip"></div>
+  <script src="visualization.js?v=1"></script>
+</body>
+
+</html>

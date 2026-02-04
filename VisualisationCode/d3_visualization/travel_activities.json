@@ -1,0 +1,26 @@
+[
+  {
+    "activity":"Planning",
+    "count":969
+  },
+  {
+    "activity":"Transport",
+    "count":2169
+  },
+  {
+    "activity":"Accommodation",
+    "count":281
+  },
+  {
+    "activity":"Sightseeing",
+    "count":548
+  },
+  {
+    "activity":"Adventure",
+    "count":232
+  },
+  {
+    "activity":"Food",
+    "count":2095
+  }
+]

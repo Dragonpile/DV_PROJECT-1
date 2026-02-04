@@ -1,0 +1,62 @@
+[
+  {
+    "destination": "Rio",
+    "count": 896
+  },
+  {
+    "destination": "India",
+    "count": 377
+  },
+  {
+    "destination": "Uk",
+    "count": 275
+  },
+  {
+    "destination": "New York",
+    "count": 240
+  },
+  {
+    "destination": "Australia",
+    "count": 238
+  },
+  {
+    "destination": "Usa",
+    "count": 217
+  },
+  {
+    "destination": "Japan",
+    "count": 203
+  },
+  {
+    "destination": "London",
+    "count": 192
+  },
+  {
+    "destination": "France",
+    "count": 188
+  },
+  {
+    "destination": "China",
+    "count": 181
+  },
+  {
+    "destination": "Canada",
+    "count": 161
+  },
+  {
+    "destination": "Germany",
+    "count": 144
+  },
+  {
+    "destination": "Rome",
+    "count": 135
+  },
+  {
+    "destination": "Paris",
+    "count": 129
+  },
+  {
+    "destination": "Italy",
+    "count": 117
+  }
+]

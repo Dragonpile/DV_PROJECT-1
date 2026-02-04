@@ -1,0 +1,34 @@
+[
+  {
+    "category":"closed_qa",
+    "count":1573
+  },
+  {
+    "category":"information_extraction",
+    "count":1330
+  },
+  {
+    "category":"summarization",
+    "count":1051
+  },
+  {
+    "category":"classification",
+    "count":827
+  },
+  {
+    "category":"open_qa",
+    "count":751
+  },
+  {
+    "category":"general_qa",
+    "count":562
+  },
+  {
+    "category":"brainstorming",
+    "count":470
+  },
+  {
+    "category":"creative_writing",
+    "count":263
+  }
+]
