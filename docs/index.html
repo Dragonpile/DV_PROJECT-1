@@ -4,86 +4,267 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Travel Prompts Visualization</title>
+  <title>Travel Prompts Visualization Dashboard</title>
   <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://d3js.org/topojson.v3.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3-cloud/1.2.5/d3.layout.cloud.min.js"></script>
   <style>
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
+    * {
       margin: 0;
-      background: #f8f9fa;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    h1 {
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .page-header {
       text-align: center;
-      margin-top: 24px;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+      font-size: 2.5em;
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      letter-spacing: 1px;
+    }
+
+    .page-header p {
+      font-size: 1.1em;
+      opacity: 0.95;
+      letter-spacing: 0.5px;
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 24px;
     }
 
     .viz-section {
-      margin-bottom: 48px;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px #0001;
-      padding: 24px;
+      margin-bottom: 40px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      padding: 32px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: slideIn 0.6s ease-out forwards;
+    }
+
+    .viz-section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .viz-title {
-      font-size: 1.3em;
-      margin-bottom: 12px;
-      font-weight: bold;
+      font-size: 1.6em;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #333;
+      border-left: 4px solid #667eea;
+      padding-left: 12px;
     }
 
     .chart {
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 350px;
+      min-height: 400px;
+      position: relative;
     }
 
     .legend {
-      margin-top: 12px;
+      margin-top: 20px;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: white;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    .legend-color {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
     }
 
     .tooltip {
       position: absolute;
-      background: #222;
+      background: rgba(0, 0, 0, 0.9);
       color: #fff;
-      padding: 6px 12px;
-      border-radius: 4px;
+      padding: 10px 14px;
+      border-radius: 6px;
       pointer-events: none;
-      font-size: 14px;
+      font-size: 13px;
       opacity: 0;
       transition: opacity 0.2s;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* D3 Chart Styling */
+    .bar {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .bar:hover {
+      opacity: 0.8;
+      filter: brightness(1.1);
+    }
+
+    .destination-circle {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .destination-circle:hover {
+      filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.6));
+    }
+
+    .dest-label {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+    }
+
+    .axis {
+      font-size: 12px;
+    }
+
+    .axis-label {
+      font-size: 13px;
+      font-weight: 600;
+      fill: #666;
+    }
+
+    /* Map styles */
+    .country {
+      fill: #e8e8e8;
+      stroke: #fff;
+      stroke-width: 0.5px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .country:hover {
+      fill: #bbb;
+      stroke-width: 1px;
+    }
+
+    .country-active {
+      fill: #667eea;
+      stroke: #764ba2;
+      stroke-width: 1px;
+    }
+
+    .map-legend {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      font-size: 12px;
+      z-index: 100;
+    }
+
+    /* Pie Chart Styling */
+    .pie-path {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      stroke: white;
+      stroke-width: 2px;
+    }
+
+    .pie-path:hover {
+      filter: brightness(1.15);
+      stroke-width: 3px;
+    }
+
+    /* Loading state */
+    .loading {
+      text-align: center;
+      color: #999;
+      font-size: 1.1em;
+    }
+
+    .stats-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      margin-top: 12px;
+      font-weight: 600;
     }
   </style>
 </head>
 
 <body>
-  <h1>Travel Prompts Visualization Dashboard</h1>
+  <div class="page-header">
+    <h1>🌍 Travel Prompts Visualization</h1>
+    <p>Interactive Data Exploration Dashboard</p>
+  </div>
+
   <div class="container">
     <div class="viz-section" id="category-bar">
-      <div class="viz-title">1. Distribution of Travel Prompts by Category</div>
+      <div class="viz-title">📊 1. Distribution of Travel Prompts by Category</div>
       <div class="chart" id="categoryBarChart"></div>
+      <div class="stats-badge" id="categoryStats"></div>
     </div>
-    <div class="viz-section" id="dest-bar">
-      <div class="viz-title">2. Top 15 Travel Destinations Mentioned</div>
-      <div class="chart" id="destBarChart"></div>
-      <div class="legend" id="destBarLegend"></div>
+
+    <div class="viz-section" id="dest-map">
+      <div class="viz-title">🗺️ 2. Top Travel Destinations Across the World</div>
+      <div class="chart" id="destMapChart"></div>
+      <div class="map-legend" id="mapLegend"></div>
+      <div class="stats-badge" id="mapStats"></div>
     </div>
+
     <div class="viz-section" id="activity-pie">
-      <div class="viz-title">3. Types of Travel Activities in Prompts</div>
+      <div class="viz-title">✈️ 3. Types of Travel Activities in Prompts</div>
       <div class="chart" id="activityPieChart"></div>
       <div class="legend" id="activityPieLegend"></div>
+      <div class="stats-badge" id="activityStats"></div>
     </div>
   </div>
+
   <div class="tooltip" id="tooltip"></div>
-  <script src="visualization.js?v=1"></script>
+
+  <script src="visualization.js"></script>
 </body>
 
 </html>
